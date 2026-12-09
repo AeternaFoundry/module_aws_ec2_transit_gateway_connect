@@ -11,6 +11,10 @@ Optional:
     - tags_all
     - transit_gateway_default_route_table_association
     - transit_gateway_default_route_table_propagation
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -22,6 +26,11 @@ EOT
     tags_all                                        = optional(map(string))
     transit_gateway_default_route_table_association = optional(bool)
     transit_gateway_default_route_table_propagation = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
